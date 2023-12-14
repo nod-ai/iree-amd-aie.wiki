@@ -1,51 +1,4 @@
 Welcome to the iree-amd-aie wiki!
-
-## Custom Dispatches
-The below gist is a simple example showing how externally written kernels can be plugged into IREE. Further examples and details can be found here:
-
-https://github.com/openxla/iree/tree/main/samples/custom_dispatch
-vulkan, cpu, cuda examples
-
-### example
-```
-#spirv_target = #hal.executable.target<"vulkan", "vulkan-spirv-fb", {spirv.target_env = #spirv.target_env<#spirv.vce<v1.6, [Shader, Float64, Float16, Int64, Int16, Int8, StorageBuffer16BitAccess, StorageUniform16, StoragePushConstant16, StorageBuffer8BitAccess, UniformAndStorageBuffer8BitAccess, StoragePushConstant8, GroupNonUniform, GroupNonUniformVote, GroupNonUniformArithmetic, GroupNonUniformBallot, GroupNonUniformShuffle, GroupNonUniformShuffleRelative, GroupNonUniformClustered, GroupNonUniformQuad, VariablePointers, VariablePointersStorageBuffer, DotProduct, DotProductInputAll, DotProductInput4x8BitPacked, DotProductInput4x8Bit, CooperativeMatrixKHR], [SPV_KHR_16bit_storage, SPV_KHR_8bit_storage, SPV_KHR_integer_dot_product, SPV_KHR_storage_buffer_storage_class, SPV_KHR_variable_pointers, SPV_KHR_cooperative_matrix]>, api=Vulkan, AMD:DiscreteGPU, #spirv.resource_limits<max_compute_shared_memory_size = 65536, max_compute_workgroup_invocations = 1024, max_compute_workgroup_size = [1024, 1024, 1024], subgroup_size = 64, min_subgroup_size = 32, max_subgroup_size = 64, cooperative_matrix_properties_khr = [#spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = i8, b_type = i8, c_type = i32, result_type = i32, acc_sat = false, scope = <Subgroup>>, #spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = f16, b_type = f16, c_type = f16, result_type = f16, acc_sat = false, scope = <Subgroup>>, #spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = f16, b_type = f16, c_type = f32, result_type = f32, acc_sat = false, scope = <Subgroup>>]>>}>
-
-module {
-
-  func.func @forward(%arg0: tensor<1x32000xf16>) -> tensor<1xi64> {
-    %c1 = arith.constant 1 : index
-    %dim = tensor.dim %arg0, %c1 : tensor<1x32000xf16>
-    %dim_i32 = arith.index_cast %dim : index to i32
-    %4 = hal.dispatch.extern "main"[%dim](%dim_i32, %arg0) : (i32, tensor<1x32000xf16>) -> tensor<1xi64>
-      count(%device: !hal.device, %workload: index) -> (index, index, index) {
-        %c1_0 = arith.constant 1 : index
-        hal.return %c1_0, %c1_0, %c1_0 : index, index, index
-      }   
-      layout(#hal.pipeline.layout<push_constants = 1, sets = [
-        <0, bindings = [
-            <0, storage_buffer, ReadOnly>,
-            <1, storage_buffer>
-        ]>
-      ]>)
-      bindings([
-        #hal.interface.binding<0, 0>, 
-        #hal.interface.binding<0, 1>
-      ])  
-      objects(#hal.executable.objects<{
-        // Per-target specification of the kernel to use. The compiler will automatically select which one
-        // to use based on the target being compiled for, or the runtime can pick when multi-targeting.
-        #spirv_target = [ 
-          #hal.executable.object<{
-            // Path to the .spv/.hsaco, or can just embed the binary blob directly.
-            path = "/home/quinn/one_workgroup_argmax_subgroup_f16.spv"
-          }>
-        ]
-      }>)
-    return %4 : tensor<1xi64>
-  }
-}
-```
-
 ## Onnx Conversion
 
 - Ingesting ONNX models we are able to use the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md)
@@ -91,7 +44,6 @@ func.func @test_transpose_default(%arg0: tensor<2x3x4xf32>) -> tensor<4x3x2xf32>
   return %1 : tensor<4x3x2xf32>
 }
 ```
-
 ## IREE-AMD-AIE compile command and log
 ### E2E compilation command
 ```
@@ -414,7 +366,53 @@ func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
 ```
 // This then gets lowered further by mlir-aie and then handed off to peano
 
-### Full generation log
+## Custom Dispatches
+The below gist is a simple example showing how externally written kernels can be plugged into IREE. Further examples and details can be found here:
+
+https://github.com/openxla/iree/tree/main/samples/custom_dispatch
+vulkan, cpu, cuda examples
+
+### example
+```
+#spirv_target = #hal.executable.target<"vulkan", "vulkan-spirv-fb", {spirv.target_env = #spirv.target_env<#spirv.vce<v1.6, [Shader, Float64, Float16, Int64, Int16, Int8, StorageBuffer16BitAccess, StorageUniform16, StoragePushConstant16, StorageBuffer8BitAccess, UniformAndStorageBuffer8BitAccess, StoragePushConstant8, GroupNonUniform, GroupNonUniformVote, GroupNonUniformArithmetic, GroupNonUniformBallot, GroupNonUniformShuffle, GroupNonUniformShuffleRelative, GroupNonUniformClustered, GroupNonUniformQuad, VariablePointers, VariablePointersStorageBuffer, DotProduct, DotProductInputAll, DotProductInput4x8BitPacked, DotProductInput4x8Bit, CooperativeMatrixKHR], [SPV_KHR_16bit_storage, SPV_KHR_8bit_storage, SPV_KHR_integer_dot_product, SPV_KHR_storage_buffer_storage_class, SPV_KHR_variable_pointers, SPV_KHR_cooperative_matrix]>, api=Vulkan, AMD:DiscreteGPU, #spirv.resource_limits<max_compute_shared_memory_size = 65536, max_compute_workgroup_invocations = 1024, max_compute_workgroup_size = [1024, 1024, 1024], subgroup_size = 64, min_subgroup_size = 32, max_subgroup_size = 64, cooperative_matrix_properties_khr = [#spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = i8, b_type = i8, c_type = i32, result_type = i32, acc_sat = false, scope = <Subgroup>>, #spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = f16, b_type = f16, c_type = f16, result_type = f16, acc_sat = false, scope = <Subgroup>>, #spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = f16, b_type = f16, c_type = f32, result_type = f32, acc_sat = false, scope = <Subgroup>>]>>}>
+
+module {
+
+  func.func @forward(%arg0: tensor<1x32000xf16>) -> tensor<1xi64> {
+    %c1 = arith.constant 1 : index
+    %dim = tensor.dim %arg0, %c1 : tensor<1x32000xf16>
+    %dim_i32 = arith.index_cast %dim : index to i32
+    %4 = hal.dispatch.extern "main"[%dim](%dim_i32, %arg0) : (i32, tensor<1x32000xf16>) -> tensor<1xi64>
+      count(%device: !hal.device, %workload: index) -> (index, index, index) {
+        %c1_0 = arith.constant 1 : index
+        hal.return %c1_0, %c1_0, %c1_0 : index, index, index
+      }   
+      layout(#hal.pipeline.layout<push_constants = 1, sets = [
+        <0, bindings = [
+            <0, storage_buffer, ReadOnly>,
+            <1, storage_buffer>
+        ]>
+      ]>)
+      bindings([
+        #hal.interface.binding<0, 0>, 
+        #hal.interface.binding<0, 1>
+      ])  
+      objects(#hal.executable.objects<{
+        // Per-target specification of the kernel to use. The compiler will automatically select which one
+        // to use based on the target being compiled for, or the runtime can pick when multi-targeting.
+        #spirv_target = [ 
+          #hal.executable.object<{
+            // Path to the .spv/.hsaco, or can just embed the binary blob directly.
+            path = "/home/quinn/one_workgroup_argmax_subgroup_f16.spv"
+          }>
+        ]
+      }>)
+    return %4 : tensor<1xi64>
+  }
+}
+```
+
+## Full generation log
 ```
 Running command : /tmp/mravisha/llvm-aie/install/RelWithDebInfo/bin/opt -O2 --inline-threshold=10 /tmp/matmul_static_dispatch_0-53cc41.bc -o /tmp/matmul_static_dispatch_0-48121d.opt.bc
 Running command : /tmp/mravisha/llvm-aie/install/RelWithDebInfo/bin/llc -O2 --march=aie2 --function-sections --filetype=obj /tmp/matmul_static_dispatch_0-48121d.opt.bc -o /tmp/matmul_static_dispatch_0-b18ca6.o
