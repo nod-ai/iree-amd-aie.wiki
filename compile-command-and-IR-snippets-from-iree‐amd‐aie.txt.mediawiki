@@ -1,4 +1,5 @@
 E2E compilation command
+```
 SAMPLES_DIR=<iree-amd-aie source dir>/tests/samples
 iree-compile  --iree-hal-target-backends=amd-aie  \
  ${SAMPLES_DIR}/matmul_fill_static_i32.mlir \
@@ -7,8 +8,10 @@ iree-compile  --iree-hal-target-backends=amd-aie  \
   --iree-amd-aie-mlir-aie-install-dir=<mlir-aie installation directory> \
   --iree-amd-aie-vitis-install-dir=<vitis installation directory> \
   --iree-hal-dump-executable-files-to=$PWD  --iree-amd-aie-show-invoked-commands
+```
 
 IR snippets from above commands
+```
 // -----// IR Dump After AMDAIEBridgeToAIR (iree-amdaie-bridge-to-air) //----- //
 module {
   func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
@@ -313,4 +316,5 @@ func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
   }
   return
 }
+```
 // This then gets lowered further by mlir-aie and then handed off to peano
