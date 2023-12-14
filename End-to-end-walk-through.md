@@ -414,7 +414,7 @@ func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
 ```
 // This then gets lowered further by mlir-aie and then handed off to peano
 
-# Full generation log
+### Full generation log
 ```
 Running command : /tmp/mravisha/llvm-aie/install/RelWithDebInfo/bin/opt -O2 --inline-threshold=10 /tmp/matmul_static_dispatch_0-53cc41.bc -o /tmp/matmul_static_dispatch_0-48121d.opt.bc
 Running command : /tmp/mravisha/llvm-aie/install/RelWithDebInfo/bin/llc -O2 --march=aie2 --function-sections --filetype=obj /tmp/matmul_static_dispatch_0-48121d.opt.bc -o /tmp/matmul_static_dispatch_0-b18ca6.o
