@@ -1,6 +1,6 @@
 Welcome to the iree-amd-aie wiki!
 
-### Custom Dispatches
+## Custom Dispatches
 The below gist is a simple example showing how externally written kernels can be plugged into IREE. Further examples and details can be found here:
 
 https://github.com/openxla/iree/tree/main/samples/custom_dispatch
@@ -46,7 +46,7 @@ module {
 }
 ```
 
-### Onnx Conversion
+## Onnx Conversion
 
 - Ingesting ONNX models we are able to use the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md)
 - Handles the conversion from the ONNX binary format to a series of MLIR operations
@@ -92,8 +92,8 @@ func.func @test_transpose_default(%arg0: tensor<2x3x4xf32>) -> tensor<4x3x2xf32>
 }
 ```
 
-### IREE-AMD-AIE compile command and log
-E2E compilation command
+## IREE-AMD-AIE compile command and log
+### E2E compilation command
 ```
 SAMPLES_DIR=<iree-amd-aie source dir>/tests/samples
 iree-compile  --iree-hal-target-backends=amd-aie  \
@@ -105,7 +105,7 @@ iree-compile  --iree-hal-target-backends=amd-aie  \
   --iree-hal-dump-executable-files-to=$PWD  --iree-amd-aie-show-invoked-commands
 ```
 
-IR snippets from above commands
+### IR snippets from above commands
 ```
 // -----// IR Dump After AMDAIEBridgeToAIR (iree-amdaie-bridge-to-air) //----- //
 module {
