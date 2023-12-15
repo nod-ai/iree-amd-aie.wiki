@@ -6,6 +6,10 @@ Below is a demonstration of the end-to-end flow for compiling an ONNX model to A
 
 ONNX models are ingested using the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md), converting the ONNX binary file to a series of `torch.operator` functions represented in the MLIR dialect. Below is a sample of this ingested form for a `onnx.transpose` operation.
 
+Run: `onnx_importer.py file.onnx > onnx.mlir`
+<details>
+<summary>Results</summary>
+
 ```
 func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.vtensor<[4,3,2],f32> attributes {
                        torch.onnx_meta.ir_version = 7 : si64,
@@ -14,12 +18,16 @@ func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.
   return %0 : !torch.vtensor<[4,3,2],f32>
 }
 ```
+</details>
 
 ***
 
-Once ingested these `onnx` operations can be translated into native `torch.aten` operators. This allows `onnx` to be lowered to alternative representations via the existing `torch` conversion pipelines.
+Once ingested these `onnx` operations can be translated into native `torch.aten` operators. This allows `onnx` to be lowered to alternative representations via the existing `torch` conversion pipelines and avoids creating a custom `onnx` pipeline.
 
-Executing `torch-mlir-opt --convert-torch-onnx-to-torch` on the IR above yields the equivalent `torch.aten` model below:
+`torch-mlir-opt --convert-torch-onnx-to-torch onnx.mlir`
+<details>
+<summary>Results</summary>
+
 ```
 func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.vtensor<[4,3,2],f32> {
   %int0 = torch.constant.int 0
@@ -28,12 +36,15 @@ func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.
   return %0 : !torch.vtensor<[4,3,2],f32>
 }
 ```
+</details>
 
 ***
 
 When targeting `aie` we convert from the `torch` dialect to our general computational dialect, `linalg`. Unlike `torch`, `linalg` provides a semantic representation of what each operation does by focusing on composition instead of standalone operations.
 
-Running `torch-mlir-opt input.mlir --convert-torch-to-linalg --torch-func-backend-type-conversion --cse --canonicalize --torch-finalizing-backend-type-conversion` continues the conversion
+`torch-mlir-opt --convert-torch-to-linalg --torch-func-backend-type-conversion --cse --canonicalize --torch-finalizing-backend-type-conversion torch.mlir > linalg.mlir`
+<details>
+<summary>Results</summary>
 
 ```
 #map = affine_map<(d0, d1, d2) -> (d0, d1, d2)>
@@ -47,6 +58,8 @@ func.func @test_transpose_default(%arg0: tensor<2x3x4xf32>) -> tensor<4x3x2xf32>
   return %1 : tensor<4x3x2xf32>
 }
 ```
+</details>
+
 ## IREE-AMD-AIE compilation process
 ### E2E compilation command
 ```
