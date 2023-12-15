@@ -74,6 +74,10 @@ iree-compile  --iree-hal-target-backends=amd-aie  \
 ```
 
 Prior to AIE ingestion a model is shown in a loop base computation shown below. In this example we show a a matrix multiplication between a `tensor<8x16xi32>` and a tensor<16x8xi32>` resulting in a `tensor<8x8xi32>`. 
+
+<details>
+<summary>Results</summary>
+
 ```
 module {
   func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
@@ -134,8 +138,13 @@ module {
 }
 
 ```
+</details>
 
 Post ingestion the outer loop structures remain, computing a series of `4x4xi32` matrix multiplications. The async execution component is handle by`air`.
+
+<details>
+<summary>Results</summary>
+
 ```
 func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
   %c0 = arith.constant 0 : index
@@ -381,8 +390,13 @@ func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
   return
 }
 ```
+</details>
 
 The compilation continues, having `air` operations rewritten to use the `aie` equivalent behavior:
+
+<details>
+<summary>Results</summary>
+
 ```
 #executable_target_elf = #hal.executable.target<"amd-aie", "elf", {target_arch = "chip-tbd"}>
 #pipeline_layout = #hal.pipeline.layout<push_constants = 0, sets = [<0, bindings = [<0, storage_buffer, ReadOnly>, <1, storage_buffer, ReadOnly>, <2, storage_buffer>]>]>
@@ -953,7 +967,7 @@ module attributes {hal.device.targets = [#device_target_amd_aie]} {
   }
 }
 ```
-
+</details>
 At this point further lowering is handled by `mlir-aie` and handed off to peano.
 
 ## Custom Dispatches
