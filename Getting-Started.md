@@ -2,7 +2,8 @@
 1. [Prerequisites](#prerequisites)
 2. [Build IREE with IREE-AMD-AIE patch](#build-iree-with-iree-amd-aie-patch)
 3. [Build MLIR-AIE](#build-mlir-aie)
-4. [Matrix Multiplication Example](#matrix-multiplication-example)
+4. [Build XRT](#build-xrt)
+5. [Matrix Multiplication Example](#matrix-multiplication-example)
 
 ### Prerequisites
 
