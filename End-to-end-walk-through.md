@@ -47,7 +47,7 @@ func.func @test_transpose_default(%arg0: tensor<2x3x4xf32>) -> tensor<4x3x2xf32>
   return %1 : tensor<4x3x2xf32>
 }
 ```
-## IREE-AMD-AIE compile command and log
+## IREE-AMD-AIE compilation process
 ### E2E compilation command
 ```
 SAMPLES_DIR=<iree-amd-aie source dir>/tests/samples
@@ -60,9 +60,8 @@ iree-compile  --iree-hal-target-backends=amd-aie  \
   --iree-hal-dump-executable-files-to=$PWD  --iree-amd-aie-show-invoked-commands
 ```
 
-### IR snippets from above commands
+Prior to AIE ingestion a model is shown in a loop base computation shown below. In this example we show a a matrix multiplication between a `tensor<8x16xi32>` and a tensor<16x8xi32>` resulting in a `tensor<8x8xi32>`. 
 ```
-// -----// IR Dump After AMDAIEBridgeToAIR (iree-amdaie-bridge-to-air) //----- //
 module {
   func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
     %c0 = arith.constant 0 : index
@@ -121,8 +120,10 @@ module {
   }
 }
 
-// Bunch of air lowerings and then
-// -----// IR Dump After LinalgLowerToLoops (convert-linalg-to-loops) //----- //
+```
+
+Post ingestion the outer loop structures remain, computing a series of `4x4xi32` matrix multiplications. The async execution component is handle by`air`.
+```
 func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
   %c0 = arith.constant 0 : index
   %c1 = arith.constant 1 : index
@@ -366,9 +367,10 @@ func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
   }
   return
 }
+```
 
-// Bunch of air-to-aie lowering and then
-// -----// IR Dump After Canonicalizer (canonicalize) //----- //
+The compilation continues, having `air` operations rewritten to use the `aie` equivalent behavior:
+```
 #executable_target_elf = #hal.executable.target<"amd-aie", "elf", {target_arch = "chip-tbd"}>
 #pipeline_layout = #hal.pipeline.layout<push_constants = 0, sets = [<0, bindings = [<0, storage_buffer, ReadOnly>, <1, storage_buffer, ReadOnly>, <2, storage_buffer>]>]>
 #translation = #iree_codegen.translation_info<TransformDialectCodegen codegen_spec = @__transform_main>
@@ -938,7 +940,8 @@ module attributes {hal.device.targets = [#device_target_amd_aie]} {
   }
 }
 ```
-// This then gets lowered further by mlir-aie and then handed off to peano
+
+At this point further lowering is handled by `mlir-aie` and handed off to peano.
 
 ## Custom Dispatches
 The below gist is a simple example showing how externally written kernels can be plugged into IREE. Further examples and details can be found here:
