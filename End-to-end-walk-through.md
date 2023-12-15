@@ -4,6 +4,26 @@ Below is a demonstration of the end-to-end flow for compiling an ONNX model to A
 
 ## Onnx Front-end Conversion
 
+Model ingestion involve legalization from a number of different source languages. Each of these languages can be cross-converted from one to another. Supporting a wide array of front ends is achieved by finding a fully representative path from the source language to the target. In the case of `onnx` we target `linalg` via `torch`.
+
+```mermaid
+  graph LR;
+      Tensorflow-->StableHLO
+      JAX-->StableHLO
+      StableHLO-->Linalg
+      ONNX-->Torch
+      Torch-.->TOSA
+      Torch-->Linalg
+      Torch-.->StableHLO
+      TOSA-->Linalg
+      Linalg-->Middle(...)
+      Middle-->cpu
+      Middle-->rocm
+      Middle-->aie
+```
+
+***
+
 ONNX models are ingested using the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md), converting the ONNX binary file to a series of `torch.operator` functions represented in the MLIR dialect. Below is a sample of this ingested form for a `onnx.transpose` operation.
 
 Run: `onnx_importer.py file.onnx > onnx.mlir`
