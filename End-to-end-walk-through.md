@@ -6,21 +6,7 @@ Below is a demonstration of the end-to-end flow for compiling an ONNX model to A
 
 Model ingestion involve legalization from a number of different source languages. Each of these languages can be cross-converted from one to another. Supporting a wide array of front ends is achieved by finding a fully representative path from the source language to the target. In the case of `onnx` we target `linalg` via `torch`.
 
-```mermaid
-  graph LR;
-      Tensorflow-->StableHLO
-      JAX-->StableHLO
-      StableHLO-->Linalg
-      ONNX-->Torch
-      Torch-.->TOSA
-      Torch-->Linalg
-      Torch-.->StableHLO
-      TOSA-->Linalg
-      Linalg-->Middle(...)
-      Middle-->cpu
-      Middle-->rocm
-      Middle-->aie
-```
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/7acbfdd6-3f3b-40a8-a676-bfb383341acf)
 
 ***
 
@@ -81,6 +67,8 @@ func.func @test_transpose_default(%arg0: tensor<2x3x4xf32>) -> tensor<4x3x2xf32>
 </details>
 
 ## IREE-AMD-AIE compilation process
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/7fbc5c3b-b5e5-431e-8b13-5ccaacc94e61)
+
 ### E2E compilation command
 ```
 SAMPLES_DIR=<iree-amd-aie source dir>/tests/samples
