@@ -87,6 +87,10 @@ Build the MLIR-AIE tool using the recommended CMake workflow:
 ./utils/build-mlir-aie.sh <llvm dir>/<build dir>
 ```
 
+### Build XRT
+
+Instructions on building XRT can be found on this [website](https://xilinx.github.io/XRT/master/html/build.html).
+
 ### Matrix Multiplication Example
 
 The simplest end-to-end example of IREE-AMD-AIE is compiling a matrix multiplication.
@@ -104,6 +108,39 @@ Copy over the `builtin.module` operation with its entire body into a new file na
 ```
 <mlir-aie install dir>/bin/aiecc.py --no-aiesim --aie-generate-cdo --aie-generate-ipu --no-compile-host \
     --xclbin-name=final.xclbin --ipu-insts-name=insts.txt ./aie.mlir
+```
+
+There are two key output files that shall get generated: the `.xclbin` binary file and the `.txt` IPU instructions in assembly. Copy this two files to a machine with the IPU hardware and IPU driver installed.
+
+**"Sign" an XCLBIN:** This is something you need to do for every xclbin you build. An unsigned version needs to exist in /lib/firmware/amdaie/<version> in order for the xclbin to work properly. Currently, <version> for 1502. You must generate this unsigned xclbin using the setup_xclbin_firmware.sh shell script as root. 
+
+```
+# Assume you already have xrt_plugin amdaie DEB package installed
+
+ls /lib/firmware/amdaie
+# Look at the sub directories name that indicate your target device
+
+sudo bash
+source /opt/xilinx/xrt/setup.sh
+# Assume adding an unsigned xclbin on Phoenix, run
+/opt/xilinx/xrt/amdaie/setup_xclbin_firmware.sh -dev Phoenix -xclbin <your test>.xclbin
+
+# <your test>_unsigned.xclbin will be added into /lib/firmware/amdaie/<version>/ and symbolic link will create.
+# When xrt_plugin package is removed, it will automatically cleanup.
+```
+
+**Build the host code:** We recommend building the host code using `clang`.
+
+```
+clang ./test.cpp -o test.exe -std=c++11 -Wall -I<xrt dir>/include \
+    -lrt -lstdc++ -luuid  -lboost_program_options -lboost_filesystem \
+    -lprotobuf -lxrt_hwemu -lxrt_coreutil -lxdp_core -L<xrt dir>/lib
+```
+
+**Run the test design:**
+
+```
+.\<testName>.exe -x <xclbinName>.xclbin -k MLIR_AIE -i <instsName>.txt
 ```
 
 
