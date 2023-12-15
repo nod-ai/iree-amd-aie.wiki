@@ -1,9 +1,10 @@
 Welcome to the iree-amd-aie wiki!
-## Onnx Conversion
 
-- Ingesting ONNX models we are able to use the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md)
-- Handles the conversion from the ONNX binary format to a series of MLIR operations
-- Each ONNX operation is loaded a `torch.operator` treating the ONNX op as a custom op
+Below is a demonstration of the end-to-end flow for compiling an ONNX model to AIE execution including custom dispatches.
+
+## Onnx Front-end Conversion
+
+ONNX models are ingested using the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md), converting the ONNX binary file to a series of `torch.operator` functions represented in the MLIR dialect. Below is a sample of this ingested form for a `onnx.transpose` operation.
 
 ```
 func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.vtensor<[4,3,2],f32> attributes {
@@ -14,10 +15,11 @@ func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.
 }
 ```
 
-- Once ingested these ONNX operations can be converted to native Torch operators
-- This allows further lowering towards existing backends using the torch conversion operations
-- `torch-mlir-opt input.mlir --convert-torch-onnx-to-torch`
+***
 
+Once ingested these `onnx` operations can be translated into native `torch.aten` operators. This allows `onnx` to be lowered to alternative representations via the existing `torch` conversion pipelines.
+
+Executing `torch-mlir-opt --convert-torch-onnx-to-torch` on the IR above yields the equivalent `torch.aten` model below:
 ```
 func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.vtensor<[4,3,2],f32> {
   %int0 = torch.constant.int 0
@@ -27,10 +29,11 @@ func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.
 }
 ```
 
+***
 
-- The IR can be further converted to `linalg` using the `torch-to-linalg` conversion pipeline
-- This representation migrates away from `torch` specific behavior to a general computational format independent of source framework
-- `torch-mlir-opt input.mlir --convert-torch-to-linalg --torch-func-backend-type-conversion --cse --canonicalize --torch-finalizing-backend-type-conversion`
+When targeting `aie` we convert from the `torch` dialect to our general computational dialect, `linalg`. Unlike `torch`, `linalg` provides a semantic representation of what each operation does by focusing on composition instead of standalone operations.
+
+Running `torch-mlir-opt input.mlir --convert-torch-to-linalg --torch-func-backend-type-conversion --cse --canonicalize --torch-finalizing-backend-type-conversion` continues the conversion
 
 ```
 #map = affine_map<(d0, d1, d2) -> (d0, d1, d2)>
