@@ -2,6 +2,9 @@ Welcome to the iree-amd-aie wiki!
 
 Below is a demonstration of the end-to-end flow for compiling an ONNX model to AIE execution including custom dispatches.
 
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/75f60886-4dd6-4841-b318-8d9e3b003dc2)
+
+
 ## Onnx Front-end Conversion
 
 Model ingestion involve legalization from a number of different source languages. Each of these languages can be cross-converted from one to another. Supporting a wide array of front ends is achieved by finding a fully representative path from the source language to the target. In the case of `onnx` we target `linalg` via `torch`.
@@ -67,7 +70,8 @@ func.func @test_transpose_default(%arg0: tensor<2x3x4xf32>) -> tensor<4x3x2xf32>
 </details>
 
 ## IREE-AMD-AIE compilation process
-![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/7fbc5c3b-b5e5-431e-8b13-5ccaacc94e61)
+
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/77a81872-c120-4e59-9703-7860aad0d500)
 
 ### E2E compilation command
 ```
