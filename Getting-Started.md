@@ -1,6 +1,23 @@
 ## Contents
-1. [Build IREE with IREE-AMD-AIE patch](#build-iree-with-iree-amd-aie-patch)
-2. [Build MLIR-AIE](#build-mlir-aie)
+1. [Prerequisites](#prerequisites)
+2. [Build IREE with IREE-AMD-AIE patch](#build-iree-with-iree-amd-aie-patch)
+3. [Build MLIR-AIE](#build-mlir-aie)
+4. [Matrix Multiplication Example](#matrix-multiplication-example)
+
+### Prerequisites
+
+IREE and MLIR-AIE can be built from source using CMake. We also recommend the Ninja CMake generator and the clang compiler.
+
+1. Install a compiler/linker (typically "clang" and "lld" package).
+2. Install CMake
+3. Install Ninja
+
+On Ubuntu:
+```
+sudo apt install cmake ninja-build clang lld
+```
+
+Generation of AI Engine program binaries require AMD Vitis software. Vitis installation instructions can be found at AMD [website](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html). We recommend Vitis version 2023.2. Prerequisites of Vitis on Ubuntu can be found at AMD [website](https://support.xilinx.com/s/article/63794?language=en_US).
 
 ### Build IREE with IREE-AMD-AIE patch
 
@@ -70,6 +87,23 @@ Build the MLIR-AIE tool using the recommended CMake workflow:
 ./utils/build-mlir-aie.sh <llvm dir>/<build dir>
 ```
 
+### Matrix Multiplication Example
 
+The simplest end-to-end example of IREE-AMD-AIE is compiling a matrix multiplication.
+
+```
+cd iree-amd-aie/tests/samples
+<iree install dir>/bin/iree-compile --iree-hal-target-backends=amd-aie --compile-to=executable-sources \
+    ./matmul_fill_static_i32.mlir | <iree install dir>/bin/iree-opt \
+    --pass-pipeline="builtin.module(hal.executable(hal.executable.variant(iree-hal-translate-target-executable-variants{target=amd-aie})))" \
+    --iree-codegen-transform-dialect-library=./matmul_fill_spec_pad.mlir > iree-aie.mlir
+```
+
+Copy over the `builtin.module` operation with its entire body into a new file named `aie.mlir`.
+
+```
+<mlir-aie install dir>/bin/aiecc.py --no-aiesim --aie-generate-cdo --aie-generate-ipu --no-compile-host \
+    --xclbin-name=final.xclbin --ipu-insts-name=insts.txt ./aie.mlir
+```
 
 
