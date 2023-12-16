@@ -11,9 +11,9 @@ Model ingestion involve legalization from a number of different source languages
 
 ***
 
-ONNX models are ingested using the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md), converting the ONNX binary file to a series of `torch.operator` functions represented in the MLIR dialect. Below is a sample of this ingested form for a `onnx.transpose` operation.
+ONNX models are ingested using the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md), converting the ONNX binary file to a series of `torch.operator` functions represented in the MLIR dialect. Below is a sample of this ingested form for a `onnx.matmul` operation.
 
-![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/d36dc3b2-a3c9-48bd-8dc4-ff1899dff8e8)
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/272b1119-831d-4889-91fb-12efaffc5bb9)
 
 
 Run: `onnx_importer.py file.onnx > onnx.mlir`
