@@ -146,7 +146,7 @@ module {
 ```
 </details>
 
-Post ingestion the outer loop structures remain, computing a series of `4x4xi32` matrix multiplications. The async execution component is handle by`air`.
+Through passes in IREE we represent the memory movement from DDR to L2 cache to L1 cache and associated loop nests and computation in the above IR. This is then handed of mlir-air passes.
 
 <details>
 <summary>Results</summary>
@@ -398,7 +398,7 @@ func.func @matmul_static_dispatch_0_matmul_8x8x16_i32() {
 ```
 </details>
 
-The compilation continues, having `air` operations rewritten to use the `aie` equivalent behavior:
+AIR passes do async analysis to determine the scheduling and logical placement/routing.
 
 <details>
 <summary>Results</summary>
@@ -982,7 +982,9 @@ The below gist is a simple example showing how externally written kernels can be
 https://github.com/openxla/iree/tree/main/samples/custom_dispatch
 vulkan, cpu, cuda examples
 
-### Example
+<details>
+<summary>Results</summary>
+
 ```
 #spirv_target = #hal.executable.target<"vulkan", "vulkan-spirv-fb", {spirv.target_env = #spirv.target_env<#spirv.vce<v1.6, [Shader, Float64, Float16, Int64, Int16, Int8, StorageBuffer16BitAccess, StorageUniform16, StoragePushConstant16, StorageBuffer8BitAccess, UniformAndStorageBuffer8BitAccess, StoragePushConstant8, GroupNonUniform, GroupNonUniformVote, GroupNonUniformArithmetic, GroupNonUniformBallot, GroupNonUniformShuffle, GroupNonUniformShuffleRelative, GroupNonUniformClustered, GroupNonUniformQuad, VariablePointers, VariablePointersStorageBuffer, DotProduct, DotProductInputAll, DotProductInput4x8BitPacked, DotProductInput4x8Bit, CooperativeMatrixKHR], [SPV_KHR_16bit_storage, SPV_KHR_8bit_storage, SPV_KHR_integer_dot_product, SPV_KHR_storage_buffer_storage_class, SPV_KHR_variable_pointers, SPV_KHR_cooperative_matrix]>, api=Vulkan, AMD:DiscreteGPU, #spirv.resource_limits<max_compute_shared_memory_size = 65536, max_compute_workgroup_invocations = 1024, max_compute_workgroup_size = [1024, 1024, 1024], subgroup_size = 64, min_subgroup_size = 32, max_subgroup_size = 64, cooperative_matrix_properties_khr = [#spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = i8, b_type = i8, c_type = i32, result_type = i32, acc_sat = false, scope = <Subgroup>>, #spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = f16, b_type = f16, c_type = f16, result_type = f16, acc_sat = false, scope = <Subgroup>>, #spirv.coop_matrix_props_khr<m_size = 16, n_size = 16, k_size = 16, a_type = f16, b_type = f16, c_type = f32, result_type = f32, acc_sat = false, scope = <Subgroup>>]>>}>
 
@@ -1021,6 +1023,49 @@ module {
   }
 }
 ```
+</details>
+
+## Micro-kernels
+Micro kernels try to get best of both world by using automatic code generation to form the outer data access pattern but using a hand written kernel for the inner computation
+
+<details>
+<summary>Results</summary>
+
+```
+// -----// IR Dump After LLVMCPULowerToAccelUKernels (iree-llvmcpu-lower-to-accel-ukernels) //----- //
+module {
+  func.func @forward_dispatch_7_matmul_8x2048x2048_f32() {
+    %c4 = arith.constant 4 : index
+    %c2048 = arith.constant 2048 : index
+    %c8 = arith.constant 8 : index
+    %c0 = arith.constant 0 : index
+    %c428630016 = arith.constant 428630016 : index
+    %0 = hal.interface.binding.subspan set(0) binding(0) type(storage_buffer) alignment(64) offset(%c0) flags(ReadOnly) : !flow.dispatch.tensor<readonly:tensor<8x2048xf32>>
+    %1 = hal.interface.binding.subspan set(0) binding(1) type(storage_buffer) alignment(64) offset(%c428630016) flags(ReadOnly) : !flow.dispatch.tensor<readonly:tensor<2048x2048xf32>>
+    %2 = hal.interface.binding.subspan set(0) binding(2) type(storage_buffer) alignment(64) offset(%c0) : !flow.dispatch.tensor<writeonly:tensor<8x2048xf32>>
+    %workgroup_id_x = hal.interface.workgroup.id[0] : index
+    %workgroup_count_x = hal.interface.workgroup.count[0] : index
+    %workgroup_id_y = hal.interface.workgroup.id[1] : index
+    %workgroup_count_y = hal.interface.workgroup.count[1] : index
+    %3 = affine.apply affine_map<()[s0] -> (s0 * 4)>()[%workgroup_id_y]
+    %4 = affine.apply affine_map<()[s0] -> (s0 * 4)>()[%workgroup_count_y]
+    scf.for %arg0 = %3 to %c8 step %4 {
+      %5 = affine.apply affine_map<()[s0] -> (s0 * 2048)>()[%workgroup_id_x]
+      %6 = affine.apply affine_map<()[s0] -> (s0 * 2048)>()[%workgroup_count_x]
+      scf.for %arg1 = %5 to %c2048 step %6 {
+        %7 = flow.dispatch.tensor.load %2, offsets = [%arg0, %arg1], sizes = [4, 2048], strides = [1, 1] : !flow.dispatch.tensor<writeonly:tensor<8x2048xf32>> -> tensor<4x2048xf32>
+        %8 = flow.dispatch.tensor.load %0, offsets = [%arg0, 0], sizes = [4, 2048], strides = [1, 1] : !flow.dispatch.tensor<readonly:tensor<8x2048xf32>> -> tensor<4x2048xf32>
+        %9 = flow.dispatch.tensor.load %1, offsets = [0, %arg1], sizes = [2048, 2048], strides = [1, 1] : !flow.dispatch.tensor<readonly:tensor<2048x2048xf32>> -> tensor<2048x2048xf32>
+        %10 = iree_codegen.ukernel.generic "accel_matmul_f32" ins(%8, %9 : tensor<4x2048xf32>, tensor<2048x2048xf32>) outs(%7 : tensor<4x2048xf32>) (%c4, %c2048, %c2048 : index, index, index) fn_def_attrs {hal.import.fields = ["processor_data", "processor_id"]} strided_outer_dims(0) -> tensor<4x2048xf32>
+        flow.dispatch.tensor.store %10, %2, offsets = [%arg0, %arg1], sizes = [4, 2048], strides = [1, 1] : tensor<4x2048xf32> -> !flow.dispatch.tensor<writeonly:tensor<8x2048xf32>>
+      }
+    }
+    return
+  }
+}
+```
+</details>
+Air then lowers the AIR to AIE dialect which is the entry point for mlir-aie that does the explicit placment and routing design and the core computation is handed off to llvm-aie (peano) to form the elf objects.
 
 ## Full generation log
 ```
