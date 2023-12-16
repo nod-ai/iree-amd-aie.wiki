@@ -974,7 +974,7 @@ module attributes {hal.device.targets = [#device_target_amd_aie]} {
 }
 ```
 </details>
-At this point further lowering is handled by `mlir-aie` and handed off to peano.
+Air then lowers the AIR to AIE dialect which is the entry point for mlir-aie that does the explicit placment and routing design and the core computation is handed off to llvm-aie (peano) to form the elf objects.
 
 ## Custom Dispatches
 The below gist is a simple example showing how externally written kernels can be plugged into IREE. Further examples and details can be found here:
@@ -1065,7 +1065,6 @@ module {
 }
 ```
 </details>
-Air then lowers the AIR to AIE dialect which is the entry point for mlir-aie that does the explicit placment and routing design and the core computation is handed off to llvm-aie (peano) to form the elf objects.
 
 ## Full generation log
 ```
