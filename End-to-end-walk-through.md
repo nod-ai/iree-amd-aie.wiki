@@ -13,16 +13,17 @@ Model ingestion involve legalization from a number of different source languages
 
 ONNX models are ingested using the [onnx_importer](https://github.com/llvm/torch-mlir/blob/main/docs/importers/onnx_importer.md), converting the ONNX binary file to a series of `torch.operator` functions represented in the MLIR dialect. Below is a sample of this ingested form for a `onnx.transpose` operation.
 
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/d36dc3b2-a3c9-48bd-8dc4-ff1899dff8e8)
+
+
 Run: `onnx_importer.py file.onnx > onnx.mlir`
 <details>
 <summary>Results</summary>
 
 ```
-func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.vtensor<[4,3,2],f32> attributes {
-                       torch.onnx_meta.ir_version = 7 : si64,
-                       torch.onnx_meta.opset_version = 13 : si64 } {
-  %0 = torch.operator "onnx.Transpose"(%arg0) : (!torch.vtensor<[2,3,4],f32>) -> !torch.vtensor<[4,3,2],f32>
-  return %0 : !torch.vtensor<[4,3,2],f32>
+func.func @test_matmul_2d(%arg0: !torch.vtensor<[8,16],f32>, %arg1: !torch.vtensor<[16,8],f32>) -> !torch.vtensor<[8,8],f32> attributes {torch.onnx_meta.ir_version = 7 : si64, torch.onnx_meta.opset_version = 13 : si64} {
+  %0 = torch.operator "onnx.MatMul"(%arg0, %arg1) : (!torch.vtensor<[8,16],f32>, !torch.vtensor<[16,8],f32>) -> !torch.vtensor<[8,8],f32>
+  return %0 : !torch.vtensor<[8,8],f32>
 }
 ```
 </details>
@@ -36,11 +37,9 @@ Once ingested these `onnx` operations can be translated into native `torch.aten`
 <summary>Results</summary>
 
 ```
-func.func @test_transpose_default(%arg0: !torch.vtensor<[2,3,4],f32>) -> !torch.vtensor<[4,3,2],f32> {
-  %int0 = torch.constant.int 0
-  %int2 = torch.constant.int 2
-  %0 = torch.aten.transpose.int %arg0, %int0, %int2 : !torch.vtensor<[2,3,4],f32>, !torch.int, !torch.int -> !torch.vtensor<[4,3,2],f32>
-  return %0 : !torch.vtensor<[4,3,2],f32>
+func.func @test_matmul_2d(%arg0: !torch.vtensor<[8,16],f32>, %arg1: !torch.vtensor<[16,8],f32>) -> !torch.vtensor<[8,8],f32> attributes {torch.onnx_meta.ir_version = 7 : si64, torch.onnx_meta.opset_version = 13 : si64} {
+  %0 = torch.aten.matmul %arg0, %arg1 : !torch.vtensor<[8,16],f32>, !torch.vtensor<[16,8],f32> -> !torch.vtensor<[8,8],f32>
+  return %0 : !torch.vtensor<[8,8],f32>
 }
 ```
 </details>
