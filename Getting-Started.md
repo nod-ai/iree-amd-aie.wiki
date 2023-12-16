@@ -130,7 +130,7 @@ source /opt/xilinx/xrt/setup.sh
 # When xrt_plugin package is removed, it will automatically cleanup.
 ```
 
-**Build the host code:** We recommend building the host code using `clang`.
+**Build the host code:** We recommend building the host code using `clang`. An example host code template can be found in MLIR-AIR [examples directory](https://github.com/Xilinx/mlir-air/blob/main/examples/air_to_ipu/test.cpp).
 
 ```
 clang ./test.cpp -o test.exe -std=c++11 -Wall -I<xrt dir>/include \
