@@ -1,7 +1,7 @@
 Welcome to the iree-amd-aie wiki!
 
 Below is a demonstration of the end-to-end flow for compiling an ONNX model to AIE execution including custom dispatches.
-![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/47a7702d-8e18-43e2-893c-3b3137d1a724)
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/889d9598-e4c9-43da-9115-eeba368c8bd8)
 
 
 ## Onnx Front-end Conversion
