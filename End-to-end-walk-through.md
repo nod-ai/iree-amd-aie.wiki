@@ -7,7 +7,7 @@ Below is a demonstration of the end-to-end flow for compiling an ONNX model to A
 ## Onnx Front-end Conversion
 
 Model ingestion involve legalization from a number of different source languages. Each of these languages can be cross-converted from one to another. Supporting a wide array of front ends is achieved by finding a fully representative path from the source language to the target. In the case of `onnx` we target `linalg` via `torch`.
-![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/b706e2c8-abda-4644-9bed-c6cdcf9433dd)
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/5e1adc28-fa07-4c5f-8183-8a76a93e7ca3)
 
 ***
 
