@@ -64,8 +64,7 @@ func.func @test_matmul_2d(%arg0: tensor<8x16xf32>, %arg1: tensor<16x8xf32>) -> t
 </details>
 
 ## IREE-AMD-AIE compilation process
-
-![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/77a81872-c120-4e59-9703-7860aad0d500)
+![image](https://github.com/nod-ai/iree-amd-aie/assets/5508949/cd117e2c-e5e3-4c53-ab35-02a477189c40)
 
 ### E2E compilation command
 ```
