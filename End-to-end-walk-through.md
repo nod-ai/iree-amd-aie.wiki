@@ -1113,6 +1113,7 @@ Leaving xclbinutil.
 ```
 
 ## Runtime generation log
+### Through stand-alone test bench
 ```
 ./test.exe -x /tmp/elf-b8a25a/final.xclbin -k MLIR_AIE -i module_matmul_static_dispatch_0_elf.insts.txt -v 10
 Sequence instr count: 58
@@ -1137,4 +1138,6 @@ Writing data into buffer objects.
 Running Kernel.
 
 PASS!
+```
+### IREE HAL (WIP)
 ```
