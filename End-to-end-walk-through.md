@@ -1141,3 +1141,7 @@ PASS!
 ```
 ### IREE HAL (WIP)
 ```
+/proj/xcohdstaff6/nmeshram/iree-build-debug$ ./tools/iree-run-module --device=xrt --module=../test.vmfb  --input=8x16xi32=2 --input=16x8xi32=3
+
+malloc_consolidate(): unaligned fastbin chunk detected
+```
