@@ -1065,7 +1065,7 @@ module {
 ```
 </details>
 
-## Full generation log
+## Compiler generation log
 ```
 Running command : /tmp/mravisha/llvm-aie/install/RelWithDebInfo/bin/opt -O2 --inline-threshold=10 /tmp/matmul_static_dispatch_0-53cc41.bc -o /tmp/matmul_static_dispatch_0-48121d.opt.bc
 Running command : /tmp/mravisha/llvm-aie/install/RelWithDebInfo/bin/llc -O2 --march=aie2 --function-sections --filetype=obj /tmp/matmul_static_dispatch_0-48121d.opt.bc -o /tmp/matmul_static_dispatch_0-b18ca6.o
@@ -1110,4 +1110,31 @@ Section 'GROUP_TOPOLOGY'(26) was successfully removed
 Section 'GROUP_CONNECTIVITY'(27) was successfully removed
 Successfully wrote (82484 bytes) to the output file: /tmp/elf-a040f9/final.xclbin
 Leaving xclbinutil.
+```
+
+## Runtime generation log
+```
+./test.exe -x /tmp/elf-b8a25a/final.xclbin -k MLIR_AIE -i module_matmul_static_dispatch_0_elf.insts.txt -v 10
+Sequence instr count: 58
+Loading xclbin: /tmp/elf-b8a25a/final.xclbin
+Kernel opcode: MLIR_AIE
+Name: vadd
+Name: DPU_1x4
+Name: PP_FD_PRE
+Name: PP_SSIM_PRE
+Name: PP_EGC_PRE
+Name: PP_EGC_POST
+Name: PP_FD_POST
+Name: PP_PIXELWISE_SELECT
+Name: PP_BLENDING
+Name: PP_ROW_FILTER
+Name: MLIR_AIE
+Registering xclbin: /tmp/elf-b8a25a/final.xclbin
+xclbin uuid: 1
+Getting hardware context.
+Getting handle to kernel:MLIR_AIE
+Writing data into buffer objects.
+Running Kernel.
+
+PASS!
 ```
