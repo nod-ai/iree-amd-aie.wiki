@@ -145,7 +145,7 @@ module {
 ```
 </details>
 
-Through passes in IREE we represent the memory movement from DDR to L2 cache to L1 cache and associated loop nests and computation in the above IR. This is then handed of mlir-air passes.
+Through passes in IREE we represent the memory movement from DDR to L2 cache to L1 cache and associated loop nests and computation in the above IR. This is then handed of to mlir-air passes.
 
 <details>
 <summary>Results</summary>
@@ -973,7 +973,7 @@ module attributes {hal.device.targets = [#device_target_amd_aie]} {
 }
 ```
 </details>
-Air then lowers the AIR to AIE dialect which is the entry point for mlir-aie that does the explicit placment and routing design and the core computation is handed off to llvm-aie (peano) to form the elf objects.
+Air dialect then lowers to AIE dialect which is the entry point for mlir-aie that does the explicit placment and routing design and the core computation is handed off to llvm-aie (peano) to form the elf objects.
 
 ## Custom Dispatches
 The below gist is a simple example showing how externally written kernels can be plugged into IREE. Further examples and details can be found here:
