@@ -1143,5 +1143,6 @@ PASS!
 ```
 /proj/xcohdstaff6/nmeshram/iree-build-debug$ ./tools/iree-run-module --device=xrt --module=../test.vmfb  --input=8x16xi32=2 --input=16x8xi32=3
 EXEC @matmul_static
-malloc_consolidate(): unaligned fastbin chunk detected
+result[0]: hal.buffer_view
+8x8xi32=[96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96]
 ```
