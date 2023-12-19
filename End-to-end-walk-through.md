@@ -1139,9 +1139,9 @@ Running Kernel.
 
 PASS!
 ```
-### IREE HAL (WIP)
+### IREE XRT HAL
 ```
-/proj/xcohdstaff6/nmeshram/iree-build-debug$ ./tools/iree-run-module --device=xrt --module=../test.vmfb  --input=8x16xi32=2 --input=16x8xi32=3
+./tools/iree-run-module --device=xrt --module=../test.vmfb  --input=8x16xi32=2 --input=16x8xi32=3
 EXEC @matmul_static
 result[0]: hal.buffer_view
 8x8xi32=[96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96]
