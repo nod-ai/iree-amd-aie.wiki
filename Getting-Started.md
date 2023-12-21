@@ -1,6 +1,6 @@
 ## Contents
 1. [Prerequisites](#prerequisites)
-2. [Build IREE with IREE-AMD-AIE patch](#build-iree-with-iree-amd-aie-patch)
+2. [Build IREE with IREE-AMD-AIE plugin](#build-iree-with-iree-amd-aie-plugin)
 3. [Build MLIR-AIE](#build-mlir-aie)
 4. [Build XRT](#build-xrt)
 5. [Matrix Multiplication Example](#matrix-multiplication-example)
@@ -18,9 +18,9 @@ On Ubuntu:
 sudo apt install cmake ninja-build clang lld
 ```
 
-Generation of AI Engine program binaries require AMD Vitis software. Vitis installation instructions can be found at AMD [website](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html). We recommend Vitis version 2023.2. Prerequisites of Vitis on Ubuntu can be found at AMD [website](https://support.xilinx.com/s/article/63794?language=en_US).
+The generation of AI Engine program binaries require AMD Vitis software. Vitis installation instructions can be found at AMD [website](https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vitis.html). We recommend Vitis version 2023.2. Prerequisites of Vitis on Ubuntu can be found at AMD [website](https://support.xilinx.com/s/article/63794?language=en_US).
 
-### Build IREE with IREE-AMD-AIE patch
+### Build IREE with IREE-AMD-AIE plugin
 
 Use Git to clone the IREE repository and initialize its submodules:
 
@@ -71,6 +71,8 @@ Load the Vitis 2023.2 installation into your environment PATH:
 
 ```
 export PATH=$PATH:<Vitis_install_path>/Vitis/2023.2/aietools/bin:<Vitis_install_path>/Vitis/2023.2/bin
+export VITIS=<Vitis_install_path>/Vitis/2023.2
+export XILINX_VITIS=<Vitis_install_path>/Vitis/2023.2
 ```
 
 The cmake and python packages prerequisites can be satisfied by sourcing the `utils/setup_python_packages.sh` script under a virtual environment created using the `virtualenv` tool.
