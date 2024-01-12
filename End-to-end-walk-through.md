@@ -75,7 +75,7 @@ iree-compile  --iree-hal-target-backends=amd-aie  \
   --iree-amd-aie-peano-install-dir=<peano installation directory> \
   --iree-amd-aie-mlir-aie-install-dir=<mlir-aie installation directory> \
   --iree-amd-aie-vitis-install-dir=<vitis installation directory> \
-  --iree-hal-dump-executable-files-to=$PWD  --iree-amd-aie-show-invoked-commands
+  --iree-amd-aie-cpp-passes=false --iree-hal-dump-executable-files-to=$PWD  --iree-amd-aie-show-invoked-commands
 ```
 
 In this example we show a a matrix multiplication between a `tensor<8x16xi32>` and a `tensor<16x8xi32>` resulting in a `tensor<8x8xi32>`. 
