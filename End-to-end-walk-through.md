@@ -1142,7 +1142,7 @@ PASS!
 ```
 ### IREE XRT HAL
 ```
-./tools/iree-run-module --device=xrt --module=../test.vmfb  --input=8x16xi32=2 --input=16x8xi32=3
+./tools/iree-run-module --device=xrt --module=output.vmfb  --input=8x16xi32=2 --input=16x8xi32=3
 EXEC @matmul_static
 result[0]: hal.buffer_view
 8x8xi32=[96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96][96 96 96 96 96 96 96 96]
