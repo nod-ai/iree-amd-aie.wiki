@@ -70,7 +70,7 @@ func.func @test_matmul_2d(%arg0: tensor<8x16xf32>, %arg1: tensor<16x8xf32>) -> t
 ```
 SAMPLES_DIR=<iree-amd-aie source dir>/tests/samples
 iree-compile  --iree-hal-target-backends=amd-aie  \
- ${SAMPLES_DIR}/matmul_fill_static_i32.mlir \
+ ${SAMPLES_DIR}/simple_pack_pipeline_e2e.mlir \
   --iree-amd-aie-peano-install-dir=<peano installation directory> \
   --iree-amd-aie-mlir-aie-install-dir=<mlir-aie installation directory> \
   --iree-amd-aie-vitis-install-dir=<vitis installation directory> \
