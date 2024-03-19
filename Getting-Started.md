@@ -37,6 +37,7 @@ Also clone the IREE-AMD-AIE patch and initialize its submodules:
 git clone https://github.com/nod-ai/iree-amd-aie.git
 cd iree-amd-aie
 git submodule update --init
+python3 sync_deps.py
 cd ..
 ```
 
