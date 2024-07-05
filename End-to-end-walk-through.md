@@ -73,8 +73,9 @@ iree-compile  --iree-hal-target-backends=amd-aie  \
  ${SAMPLES_DIR}/simple_pack_pipeline_e2e.mlir \
   --iree-amd-aie-peano-install-dir=<peano installation directory> \
   --iree-amd-aie-mlir-aie-install-dir=<mlir-aie installation directory> \
+  --iree-amd-aie-install-dir=<iree installation directory>> \
   --iree-amd-aie-vitis-install-dir=<vitis installation directory> \
-   --iree-hal-dump-executable-files-to=$PWD \ 
+  --iree-hal-dump-executable-files-to=$PWD \ 
   --iree-amd-aie-show-invoked-commands -o output.vmfb
 ```
 
