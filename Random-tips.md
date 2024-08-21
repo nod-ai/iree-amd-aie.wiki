@@ -1,3 +1,10 @@
+- [Git submodules](#git-submodules)
+- [Run all CI tests locally](#run-all-ci-tests-locally)
+- [Driver](#driver)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 # Git submodules
 
 If something changes wrt submodules (someone changes a commit we're pinned to) then do
