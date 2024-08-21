@@ -1,3 +1,13 @@
+- [Path lengths](#path-lengths)
+- [Developer's shell](#developer-s-shell)
+- [Boost](#boost)
+- [WDK/SDK](#wdk-sdk)
+- [Driver signing](#driver-signing)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
+
 # Path lengths
 
 If you get errors like `cannot find file: ''` even though the file is infact where it should be then you're running into Windows 256 character path length limit. Yes, really. There's a horrendous amount of blood/ink spilled on the matter but TL;DR there's nothing to be done about it - move your build directory to something like `C:\bui` and shorten your filenames.
