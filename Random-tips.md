@@ -1,3 +1,12 @@
+# Git submodules
+
+If something changes wrt submodules (someone changes a commit we're pinned to) then do
+
+```
+git submodule update --init --recursive
+```
+
+
 # Run all CI tests locally
 
 From `build_tools/ci`:
