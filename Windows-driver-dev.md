@@ -19,7 +19,9 @@ If you get errors like `cannot find file: ''` even though the file is infact whe
 If you're getting errors/problems about win32 compilation or whatever it's because your developer shell isn't defaulting to x64. You can add `-Arch amd64 -HostArch amd64` to the shortcut or create a new shortcut with this "target"
 
 ```
-C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -noe -c "&{Import-Module """C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"""; Enter-VsDevShell 941e2056 -Arch amd64 -HostArch amd64}"
+C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe `
+-noe -c `
+"&{Import-Module """C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"""; Enter-VsDevShell 941e2056 -Arch amd64 -HostArch amd64}"
 ```
 
 **Note** the `941e2056` is specific to your system; you can figure it out by finding the conventional Developer PowerShell shortcut at somewhere like 
