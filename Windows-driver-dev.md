@@ -1,3 +1,9 @@
+# Path lengths
+
+If you get errors like `cannot find file: ''` even though the file is infact where it should be then you're running into Windows 256 character path length limit. Yes, really. There's a horrendous amount of blood/ink spilled on the matter but TL;DR there's nothing to be done about it - move your build directory to something like `C:\bui` and shorten your filenames.
+
+**Note**: sometimes things will fail mysteriously for this reason. If it's somewhere near a path lookup (like [elf loading](https://github.com/nod-ai/iree-amd-aie/blob/main/runtime/src/iree-amd-aie/aie_runtime/iree_aie_configure.cc#L216) in `aie-rt`) then it's probably this same stupid blocker/issue. Do a `std::cerr << path` and if the path is correct going in then it's almost certainly this issue. Again: nothing to be done about it, just move/rename things.
+
 # Developer's shell
 
 If you're getting errors/problems about win32 compilation or whatever it's because your developer shell isn't defaulting to x64. You can add `-Arch amd64 -HostArch amd64` to the shortcut or create a new shortcut with this "target"
