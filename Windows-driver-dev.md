@@ -1,3 +1,4 @@
+- [How to delete/change/whatever files in `C:\Windows\System32`](#how-to-delete-change-whatever-files-in--c--windows-system32-)
 - [Path lengths](#path-lengths)
 - [Developer's shell](#developer-s-shell)
 - [Boost](#boost)
@@ -6,7 +7,18 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+# How to delete/change/whatever files in `C:\Windows\System32`
 
+Start an admin `pwsh` (or `cmd`) and
+
+```
+takeown /f <file>
+icacls <file> /grant <username>:F
+```
+
+Then do what you wish.
+
+More at [SO](https://stackoverflow.com/a/8311008)
 
 # Path lengths
 
