@@ -7,6 +7,28 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+# MSVC
+
+**DO NOT USE MSVC FOR ANYTHING**. Use `clang-cl.exe` instead - it can be installed through the Visual studio installer and selected by setting e.g., 
+
+```
+C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\x64\bin\clang-cl.exe
+```
+
+Note, if you get an error like
+
+```
+lld-link: error: <root>: undefined symbol: _mainCRTStartup
+```
+
+that's (likely) because you've selected the win32 toolchain/compiler:
+
+```
+C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\Llvm\bin\clang-cl.exe
+```
+
+Notice the absence of the **x64**.
+
 # How to delete/change/whatever files in `C:\Windows\System32`
 
 Start an admin `pwsh` (or `cmd`) and
