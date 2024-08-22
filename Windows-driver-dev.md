@@ -1,3 +1,4 @@
+- [MSVC](#msvc)
 - [How to delete/change/whatever files in `C:\Windows\System32`](#how-to-delete-change-whatever-files-in--c--windows-system32-)
 - [Path lengths](#path-lengths)
 - [Developer's shell](#developer-s-shell)
