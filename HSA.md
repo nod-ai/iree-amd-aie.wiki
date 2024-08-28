@@ -35,3 +35,14 @@ The right branch of `ROCT-Thunk-Interface` is `rocm-6.2.x`, i.e., https://github
 ## ROCR-Runtime
 
 TBD
+
+### Clang
+
+To build from source you're going to need `clang-19` (well currently that's what I've patched/hacked in). Easiest way to get it is using https://apt.llvm.org:
+
+```shell
+wget https://apt.llvm.org/llvm.sh
+chmod +x llvm.sh
+sudo ./llvm.sh 19
+sudo apt install libclang-dev
+```
