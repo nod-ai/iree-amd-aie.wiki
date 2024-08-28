@@ -116,3 +116,14 @@ Install the driver's test certificate
 cd "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64"
 certmgr.exe -add ipukmddrv.cer -r localMachine -s root
 ```
+
+# Bash
+
+You should use `git-bash` for things - it's not posix but it's good enough. Note, if you have it installed but a `cmd` shell or `powershell` session doesn't find it (`bash: command not found`) then you need to add it to your path (see [SO](https://stackoverflow.com/a/64233155)):
+
+```
+# cmd
+SET "PATH=C:\Program Files\Git\bin;%PATH%"
+# powershell
+$env:PATH += ";C:\Program Files\Git\bin" 
+```
