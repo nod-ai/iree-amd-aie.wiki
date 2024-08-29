@@ -44,7 +44,7 @@ To build from source you're going to need `clang-19` (well currently that's what
 wget https://apt.llvm.org/llvm.sh
 chmod +x llvm.sh
 sudo ./llvm.sh 19
-sudo apt install libclang-dev libllvmlibc-19-dev
+sudo apt install libclang-19-dev libllvmlibc-19-dev
 ```
 
 The above might not be enough (just install stuff until it works and then come back here and tell us).
