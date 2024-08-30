@@ -2,10 +2,17 @@
 
 ## `amdgpu-dkms`
 
+Use [mainline](https://github.com/bkw777/mainline) to switch between kernels.
+
+The most recent kernel I've gotten to work as of 08/29/24 is 6.8.8.
+
+Get `amdgpu-install` from [here](https://repo.radeon.com/amdgpu/latest/ubuntu/pool/main/a/amdgpu-install/). Install it (which just adds repositories) and then
+
+
 Install `amdgpu-dkms` following [here](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html) but only do
 
 ```
-sudo apt install amdgpu-dkms
+sudo apt update && install amdgpu-dkms
 ```
 
 If it worked then you should be able to do 
@@ -17,6 +24,8 @@ and
 ```
 svcnod@sharkbox1:~$ cat /sys/devices/virtual/kfd/kfd/topology/nodes/1/properties 
 ```
+
+If you're having trouble installing because it doesn't compile/isn't compatible with some kernel version then just uninstall the headers for that kernel.
 
 **DON'T FORGET TO** `sudo usermod -a -G render,video $LOGNAME` for whichever user needs to have access to the `kfd`.
 
