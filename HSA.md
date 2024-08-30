@@ -43,7 +43,7 @@ The right branch of `ROCT-Thunk-Interface` is `rocm-6.2.x`, i.e., https://github
 
 ## ROCR-Runtime
 
-TBD
+https://github.com/nod-ai/ROCR-Runtime
 
 ### Clang
 
