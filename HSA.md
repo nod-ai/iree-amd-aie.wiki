@@ -12,7 +12,7 @@ Get `amdgpu-install` from [here](https://repo.radeon.com/amdgpu/latest/ubuntu/po
 Install `amdgpu-dkms` following [here](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html) but only do
 
 ```
-sudo apt update && sudo install amdgpu-dkms
+sudo apt update && sudo apt install amdgpu-dkms
 ```
 
 If it worked then you should be able to do 
