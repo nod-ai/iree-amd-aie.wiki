@@ -37,10 +37,6 @@ rocr::core::Shared<T, rocr::core::PageAllocator<T> >::Shared(int, int) [with T =
 
 then you either forgot to do the `usermod` above or it hasn't stuck yet - just reboot.
 
-## ROCT-Thunk-Interface
-
-The right branch of `ROCT-Thunk-Interface` is `rocm-6.2.x`, i.e., https://github.com/ROCm/ROCT-Thunk-Interface/tree/rocm-6.2.x .
-
 ## ROCR-Runtime
 
 https://github.com/nod-ai/ROCR-Runtime
