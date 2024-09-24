@@ -1,21 +1,12 @@
 # Getting started
 
-## `amdgpu-dkms`
+## `amdgpu`
 
 Use [mainline](https://github.com/bkw777/mainline) to switch between kernels.
 
 The most recent kernel I've gotten to work as of 08/29/24 is 6.8.8.
 
-Get `amdgpu-install` from [here](https://repo.radeon.com/amdgpu/latest/ubuntu/pool/main/a/amdgpu-install/). Install it (which just adds repositories) and then
-
-
-Install `amdgpu-dkms` following [here](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html) but only do
-
-```
-sudo apt update && sudo apt install amdgpu-dkms
-```
-
-If it worked then you should be able to do 
+If you have a working `amdgpu` driver then you should be able to do 
 
 ```
 svcnod@sharkbox1:~$ cat /sys/devices/virtual/kfd/kfd/topology/nodes/0/properties 
@@ -53,3 +44,17 @@ sudo apt install libclang-19-dev libllvmlibc-19-dev
 ```
 
 The above might not be enough (just install stuff until it works and then come back here and tell us).
+
+# Debugging
+
+Add these to your grub boot command for way too much debug info in `dmesg`:
+
+```
+amdgpu.dyndbg=+pflm amdxdna.dyndbg=+pflm amdgpu.vm_debug=1 amdgpu.debug=1
+```
+
+i.e. somewhere around
+
+```
+linux	/boot/vmlinuz-6.8.8 root=UUID=e1f5001d-5822-4b4e-8e6f-899d62e46ff1 ro amdgpu.dyndbg=+pflm amdxdna.dyndbg=+pflm amdgpu.vm_debug=1 amdgpu.debug=1 $vt_handoff
+```
