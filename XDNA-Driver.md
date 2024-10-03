@@ -11,3 +11,5 @@
    - `test/shim_test/dev_info.cpp::get_xclbin_workspace`;
    - `test/shim_test/shim_test.cpp::set_xrt_path`;
 4. do a `sed -i 's/32000/10/g' test/shim_test/shim_test.cpp` to speed up tests.
+
+**`shim_test.elf` doesn't depend on the shim itself :facepalm: so be sure to rebuild all each time**.
